@@ -13,7 +13,15 @@ const save=(key,value)=>{try{localStorage.setItem('excess.'+key,value)}catch{}};
 let profile=structuredClone(defaults);
 try{const saved=JSON.parse(pref('profile-v2','null'));if(saved){if(saved.bio==='Linux & Android enthusiast.\nMaking tech feel like mine.'){saved.bio=defaults.bio;save('profile-v2',JSON.stringify(saved))}profile={...profile,...saved,links:{...profile.links,...saved.links}}}}catch{}
 function setTheme(theme){doc.dataset.theme=theme==='light'?'light':'dark';save('theme',doc.dataset.theme);$('#theme use').setAttribute('href',doc.dataset.theme==='dark'?'#sun':'#moon');$('#theme').setAttribute('aria-label',doc.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')}
-doc.dataset.mode='mono';setTheme(pref('theme','dark'));
+function setAppearance(mode, persist=true){
+  doc.dataset.mode=mode==='liquid'?'liquid':'mono';
+  if(persist)save('appearance',doc.dataset.mode);
+  document.querySelectorAll('[data-appearance]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.appearance===doc.dataset.mode)));
+}
+const presentation=new URLSearchParams(location.search).get('preview')==='liquid';
+setAppearance(presentation?'liquid':pref('appearance','mono'),!presentation);
+document.querySelectorAll('[data-appearance]').forEach(button=>button.addEventListener('click',()=>setAppearance(button.dataset.appearance)));
+setTheme(pref('theme','dark'));
 $('#theme').addEventListener('click',()=>setTheme(doc.dataset.theme==='dark'?'light':'dark'));
 function svgIcon(name){return '<svg aria-hidden="true"><use href="#'+name+'"/></svg>'}
 function safeLink(value){try{let u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}

@@ -7,8 +7,8 @@
   <meta name="description" content="excess — Linux, Android and desktop customization. All my links in one place.">
   <title>excess — my socials</title>
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,6 +29,10 @@
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="excess home"><span class="logo">e</span><span id="brandName">excess</span></a>
       <div class="top-controls">
+        <div class="mode-switch" role="group" aria-label="Appearance">
+          <button data-appearance="mono" aria-pressed="true">Mono</button>
+          <button data-appearance="liquid" aria-pressed="false">Liquid Glass</button>
+        </div>
         <button class="icon-button" id="theme" aria-label="Switch light or dark theme"><svg><use href="#sun"/></svg></button>
       </div>
     </header>
